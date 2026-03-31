@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html>
+    <head>
+        <title>Register</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+<body>
+
+    <h2>User Registration</h2>
+
+    <form id="registrationForm" action="./RegisterServlet" method="post" onsubmit="return validateCaptcha();">
+        <label>Username</label>
+        <input type="text" name="username" required>
+        <br><br>
+
+        <label>Login ID</label>
+        <input type="text" name="login_id" required>
+        <br><br>
+
+        <label>Password</label>
+        <input type="password" name="password" id="password" required>
+        <br><br>
+
+        <label>Confirm Password</label>
+        <input type="password" name="confirm_password" id="confirm_password" required>
+        <br><br>
+
+        <label>Security Question</label>
+        <select name="password_question" required>
+            <option value="">-- Select Question --</option>
+            <option value="pet">Your first pet name?</option>
+            <option value="school">Your school name?</option>
+            <option value="city">Your birth city?</option>
+        </select>
+        <br><br>
+
+        <label>Security Answer</label>
+        <input type="text" name="password_answer" required>
+        <br><br>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+        <br><br>
+
+        <label>Phone</label>
+        <input type="text" name="phone" required>
+        <br><br>
+
+        <label>Address</label>
+        <textarea name="address"></textarea>
+        <br><br>
+
+        <label>City</label>
+        <input type="text" name="city">
+        <br><br>
+
+        <label>State</label>
+        <input type="text" name="state">
+        <br><br>
+
+        <label>Country</label>
+        <input type="text" name="country">
+        <br><br>
+
+        <label>Pin Code</label>
+        <input type="text" name="pin">
+        <br><br>
+                
+        <label>Date of Birth</label>
+        <input type="date" name="dob" required>
+        <br><br>
+        
+        <label>Captcha Code</label>
+        <b><span id="captcha-box"></span></b>
+        <input type="text" name="captcha_input" id="captcha_input" placeholder="Enter Captcha" required>
+
+        <br><br>
+        <input type="submit" value="Register" class="btn">
+    </form>
+
+    <script>
+        let captchaCode = '';
+
+        function generateCaptcha() {
+            captchaCode = Math.floor(1000 + Math.random() * 9000).toString();
+            document.getElementById('captcha-box').textContent = captchaCode;
+        }
+
+        function validateCaptcha() {
+            const userCaptcha = document.getElementById('captcha_input').value;
+            if(userCaptcha !== captchaCode) {
+                alert('Invalid Captcha!');
+                generateCaptcha(); // regenerate captcha
+                return false; // prevent form submission
+            }
+
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirm_password').value;
+            if(password !== confirm) {
+                alert('Passwords do not match!');
+                return false;
+            }
+
+            return true; // allow form submission
+        }
+
+        // Generate initial captcha on page load
+        window.onload = generateCaptcha;
+    </script>
+
+</body>
+</html>

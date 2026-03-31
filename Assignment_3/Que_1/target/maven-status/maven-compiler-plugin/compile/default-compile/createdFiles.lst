@@ -1,0 +1,6 @@
+com/mycompany/que_1/JakartaRestConfiguration.class
+com/mycompany/que_1/resources/JakartaEE10Resource.class
+Entity/CurrencyRate.class
+Servlet/CurrencyServlet.class
+Ejb/CurrencyConverterLocal.class
+Ejb/CurrencyConverter.class

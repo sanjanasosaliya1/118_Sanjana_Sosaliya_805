@@ -1,0 +1,5 @@
+com/mycompany/que_3/JakartaRestConfiguration.class
+Servlet/StoreServlet.class
+com/mycompany/que_3/resources/JakartaEE10Resource.class
+EJB/StoreBeanLocal.class
+EJB/StoreBean.class

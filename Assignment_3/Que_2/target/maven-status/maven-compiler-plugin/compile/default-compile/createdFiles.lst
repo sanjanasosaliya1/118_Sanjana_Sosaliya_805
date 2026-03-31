@@ -1,0 +1,5 @@
+EJB/VisitCounterBean.class
+EJB/VisitCounterBeanLocal.class
+com/mycompany/que_2/JakartaRestConfiguration.class
+Servlet/VisitServlet.class
+com/mycompany/que_2/resources/JakartaEE10Resource.class
